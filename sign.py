@@ -33,7 +33,7 @@ def main():
     print(f"File Name: {notice_path}")
     print(f"File Size: {len(message)} bytes")
     print(f"Signature Size: {len(signature)} bytes")
-    print(f"Signature (hexidemal): {signature.hex()}")
+    print(f"Signature (hexadecimal): {signature.hex()}")
 
 if __name__ == "__main__":
     main()
