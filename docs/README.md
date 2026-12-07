@@ -38,9 +38,9 @@ pip show cryptography
 | verify.py | M4 | `python verify.py notice.txt notice.sig faculty_public.pem` | prints `VALID` or `INVALID`; exit code 0 or 1 |
 | attacker.py | M1 | `python attacker.py notice_edited.txt` | creates `attacker_private.pem`, `attacker_public.pem` and `attacker.sig` |
 | fingerprint.py | M1 | `python fingerprint.py faculty_public.pem` | prints a short SHA-256 fingerprint of the raw 32-byte key |
-| notice.txt, requirements.txt, README.md | M3 | | the test notice, the pinned library version, this runbook |
+| notice.txt, requirements.txt, docs/README.md | M3 | | the test notice, the pinned library version, this runbook |
 
-Run every command from the repo folder.
+The scripts, `notice.txt` and `requirements.txt` are in the `demo/` folder. Run every command from inside `demo/`. The scripts create the key and signature files in that folder.
 
 ## Setup
 
@@ -51,6 +51,7 @@ git clone https://github.com/DaoPhang/WIC3002-G07-Group-Assignment.git
 cd WIC3002-G07-Group-Assignment
 python -m venv .venv
 .venv\Scripts\Activate.ps1
+cd demo
 pip install -r requirements.txt
 ```
 
@@ -64,16 +65,17 @@ git clone https://github.com/DaoPhang/WIC3002-G07-Group-Assignment.git
 cd WIC3002-G07-Group-Assignment
 python3 -m venv .venv
 source .venv/bin/activate
+cd demo
 pip install -r requirements.txt
 ```
 
 Once the virtual environment is active, `python` works on macOS too, so the commands below are the same on both systems.
 
-Activate the virtual environment again every time you open a new terminal. Your prompt shows `(.venv)` when it is active.
+Every time you open a new terminal, go to the repo folder, activate the virtual environment again, then `cd demo`. Your prompt shows `(.venv)` when it is active.
 
 ## Test 1: successful verification (M3)
 
-**1. Start from a clean folder.** Only the scripts, `notice.txt`, `requirements.txt` and the docs, with no `.pem` or `.sig` files.
+**1. Start from a clean folder.** Inside `demo/`: only the scripts, `notice.txt` and `requirements.txt`, with no `.pem` or `.sig` files.
 
 ```
 dir        (Windows)
