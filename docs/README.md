@@ -17,7 +17,7 @@ A valid signature proves integrity (nothing changed) and authenticity (the priva
 
 | Item | Version |
 |---|---|
-| Python | 3.13.5 |
+| Python | 3.13.x (tested on 3.13.5 and 3.13.17) |
 | cryptography (pyca) | 46.0.4 (pinned in `requirements.txt`) |
 | Algorithm | Ed25519 (RFC 8032): 32-byte keys, 64-byte signatures, deterministic signing |
 | Key files | PEM. Private key: PKCS8, no encryption. Public key: SubjectPublicKeyInfo |

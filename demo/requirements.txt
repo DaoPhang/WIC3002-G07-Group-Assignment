@@ -1,2 +1,2 @@
-# Tested with Python 3.13.5 and cryptography 46.0.4
+# Tested with Python 3.13.x and cryptography 46.0.4
 cryptography==46.0.4
