@@ -35,7 +35,7 @@ pip show cryptography
 |---|---|---|---|
 | keygen.py | M2 | `python keygen.py` | creates `faculty_private.pem` and `faculty_public.pem`; refuses to overwrite an existing private key |
 | sign.py | M2 | `python sign.py notice.txt faculty_private.pem` | creates `notice.sig` (64 bytes) |
-| verify.py | M4 | `python verify.py notice.txt notice.sig faculty_public.pem` | prints `VALID` or `INVALID`; exit code 0 or 1 |
+| verify.py | M4 | `python verify.py notice.txt notice.sig faculty_public.pem` | prints `VALID` or `INVALID`; exit code 0 (VALID), 1 (INVALID) or 2 (usage/file error) |
 | attacker.py | M1 | `python attacker.py notice_edited.txt` | creates `attacker_private.pem`, `attacker_public.pem` and `attacker.sig` |
 | fingerprint.py | M1 | `python fingerprint.py faculty_public.pem` | prints a short SHA-256 fingerprint of the raw 32-byte key |
 | notice.txt, requirements.txt, docs/README.md | M3 | | the test notice, the pinned library version, this runbook |
@@ -146,9 +146,18 @@ Running it again with the same key gives the same hex, because Ed25519 signing i
 python verify.py notice.txt notice.sig faculty_public.pem
 ```
 
-Expected result: `VALID`.
+Expected:
 
-> TODO (M3): paste the exact output here once M4 pushes `verify.py`. It prints the three file names and the signature length before the result.
+```
+Notice    : notice.txt
+Signature : notice.sig
+Public key: faculty_public.pem
+Algorithm : Ed25519
+Signature length: 64 bytes
+VALID
+```
+
+`verify.py` prints no key or signature values, so unlike the hex in step 4 this output is the same for every key. The exit code is 0 for `VALID`, 1 for `INVALID` and 2 for a usage or file error (for example a missing file, or a private key passed instead of the public key).
 
 **After recording Test 1:** copy `notice.txt`, `notice.sig` and `faculty_public.pem` to Drive > Recordings > Test files, then tell M4. Never upload `faculty_private.pem`.
 
@@ -195,9 +204,18 @@ In PowerShell, type `fc.exe`, not `fc`: plain `fc` runs a different PowerShell c
 python verify.py notice_edited.txt notice.sig faculty_public.pem
 ```
 
-Expected result: `INVALID`.
+Expected:
 
-> TODO (M3): paste the exact output here once M4 pushes `verify.py`.
+```
+Notice    : notice_edited.txt
+Signature : notice.sig
+Public key: faculty_public.pem
+Algorithm : Ed25519
+Signature length: 64 bytes
+INVALID - the signature does not match this notice and key
+```
+
+The output is the same for every key. The signature is still 64 bytes; only the notice changed, so the result is `INVALID`.
 
 ## Test 2b: attacker's own key (M4)
 
@@ -229,7 +247,16 @@ Run it once only. Each run makes a new attacker key.
 python verify.py notice_edited.txt attacker.sig faculty_public.pem
 ```
 
-Expected result: `INVALID`.
+Expected:
+
+```
+Notice    : notice_edited.txt
+Signature : attacker.sig
+Public key: faculty_public.pem
+Algorithm : Ed25519
+Signature length: 64 bytes
+INVALID - the signature does not match this notice and key
+```
 
 **3. Verify the attacker's signature with the attacker key.**
 
@@ -237,9 +264,18 @@ Expected result: `INVALID`.
 python verify.py notice_edited.txt attacker.sig attacker_public.pem
 ```
 
-Expected result: `VALID`. The signature is real, but it only proves the attacker signed it, not the faculty.
+Expected:
 
-> TODO (M3): paste the exact output of steps 2 and 3 here once M4 pushes `verify.py`.
+```
+Notice    : notice_edited.txt
+Signature : attacker.sig
+Public key: attacker_public.pem
+Algorithm : Ed25519
+Signature length: 64 bytes
+VALID
+```
+
+The signature is real, but it only proves the attacker signed it, not the faculty. The output of steps 2 and 3 is the same for every key, even though the attacker key and `attacker.sig` change on every run of `attacker.py`.
 
 **After recording Test 2:** copy `attacker_public.pem` to Drive > Recordings > Test files. Never upload `attacker_private.pem`.
 
